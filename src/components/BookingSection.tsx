@@ -84,7 +84,7 @@ export function BookingSection({ lang, draft, onChangeDraft }: BookingSectionPro
   ).padStart(2, '0')}`;
 
   return (
-    <section id="booking" className="scroll-mt-20 py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <section id="booking" className="scroll-mt-16 sm:scroll-mt-20 pt-8 pb-12 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
       {/* Header */}
       <div className="text-center max-w-3xl mx-auto mb-12">
         <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0B4F8C] bg-[#EBF4FC] border border-[#D5E8FA] px-3.5 py-1.5 rounded-full mb-3">

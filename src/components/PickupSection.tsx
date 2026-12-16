@@ -9,7 +9,7 @@ interface PickupSectionProps {
 
 export function PickupSection({ lang }: PickupSectionProps) {
   return (
-    <section id="pickup" className="scroll-mt-20 py-16 sm:py-20 bg-white border-y border-[#E2ECF5]">
+    <section id="pickup" className="scroll-mt-16 sm:scroll-mt-20 pt-8 pb-12 sm:py-20 bg-white border-y border-[#E2ECF5]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left: Fleet Photo & Local Advantage */}
