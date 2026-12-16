@@ -78,10 +78,13 @@ export function BookingSection({ lang, draft, onChangeDraft }: BookingSectionPro
     }
   };
 
-  const todayISO = new Date().toISOString().split('T')[0];
+  const now = new Date();
+  const todayISO = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(
+    now.getDate()
+  ).padStart(2, '0')}`;
 
   return (
-    <section id="booking" className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <section id="booking" className="scroll-mt-20 py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
       {/* Header */}
       <div className="text-center max-w-3xl mx-auto mb-12">
         <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0B4F8C] bg-[#EBF4FC] border border-[#D5E8FA] px-3.5 py-1.5 rounded-full mb-3">
@@ -113,6 +116,7 @@ export function BookingSection({ lang, draft, onChangeDraft }: BookingSectionPro
                   <button
                     key={pkg.id}
                     type="button"
+                    aria-pressed={active}
                     onClick={() =>
                       onChangeDraft({
                         tourId: pkg.id as TourId,
@@ -175,6 +179,7 @@ export function BookingSection({ lang, draft, onChangeDraft }: BookingSectionPro
                   <button
                     key={option.id}
                     type="button"
+                    aria-pressed={active}
                     onClick={() => onChangeDraft({ mode: option.id })}
                     className={`text-left p-4 rounded-2xl border-2 transition-all cursor-pointer ${
                       active
@@ -202,11 +207,15 @@ export function BookingSection({ lang, draft, onChangeDraft }: BookingSectionPro
           {/* 3. Date & Guests */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
-              <label className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#0B4F8C] mb-2">
+              <label
+                htmlFor="booking-date"
+                className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#0B4F8C] mb-2"
+              >
                 <Calendar className="w-3.5 h-3.5 text-[#0D9488]" />
                 {lang === 'th' ? 'วันที่เดินทาง' : 'Travel Date'}
               </label>
               <input
+                id="booking-date"
                 type="date"
                 min={todayISO}
                 value={draft.date}
@@ -216,15 +225,15 @@ export function BookingSection({ lang, draft, onChangeDraft }: BookingSectionPro
             </div>
 
             <div>
-              <label className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#0B4F8C] mb-2">
+              <span className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#0B4F8C] mb-2">
                 <Users className="w-3.5 h-3.5 text-[#0D9488]" />
                 {lang === 'th' ? 'ผู้ใหญ่ (12+ ปี)' : 'Adults (12+ yrs)'}
-              </label>
-              <div className="flex items-center justify-between rounded-xl border border-[#DCE7F2] bg-[#F8FBFE] px-2 py-1.5">
+              </span>
+              <div className="flex items-center justify-between rounded-xl border border-[#DCE7F2] bg-[#F8FBFE] px-1.5 py-1">
                 <button
                   type="button"
                   onClick={() => onChangeDraft({ adults: Math.max(1, draft.adults - 1) })}
-                  className="w-8 h-8 rounded-lg bg-white border border-[#DCE7F2] flex items-center justify-center hover:bg-[#0B4F8C] hover:text-white transition-colors cursor-pointer"
+                  className="w-10 h-10 rounded-lg bg-white border border-[#DCE7F2] flex items-center justify-center hover:bg-[#0B4F8C] hover:text-white transition-colors cursor-pointer"
                   aria-label="Decrease adults"
                 >
                   <Minus className="w-4 h-4" />
@@ -233,7 +242,7 @@ export function BookingSection({ lang, draft, onChangeDraft }: BookingSectionPro
                 <button
                   type="button"
                   onClick={() => onChangeDraft({ adults: Math.min(20, draft.adults + 1) })}
-                  className="w-8 h-8 rounded-lg bg-white border border-[#DCE7F2] flex items-center justify-center hover:bg-[#0B4F8C] hover:text-white transition-colors cursor-pointer"
+                  className="w-10 h-10 rounded-lg bg-white border border-[#DCE7F2] flex items-center justify-center hover:bg-[#0B4F8C] hover:text-white transition-colors cursor-pointer"
                   aria-label="Increase adults"
                 >
                   <Plus className="w-4 h-4" />
@@ -242,15 +251,15 @@ export function BookingSection({ lang, draft, onChangeDraft }: BookingSectionPro
             </div>
 
             <div>
-              <label className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#0B4F8C] mb-2">
+              <span className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#0B4F8C] mb-2">
                 <Users className="w-3.5 h-3.5 text-[#0D9488]" />
                 {lang === 'th' ? 'เด็ก (4–11 ปี)' : 'Children (4–11)'}
-              </label>
-              <div className="flex items-center justify-between rounded-xl border border-[#DCE7F2] bg-[#F8FBFE] px-2 py-1.5">
+              </span>
+              <div className="flex items-center justify-between rounded-xl border border-[#DCE7F2] bg-[#F8FBFE] px-1.5 py-1">
                 <button
                   type="button"
                   onClick={() => onChangeDraft({ children: Math.max(0, draft.children - 1) })}
-                  className="w-8 h-8 rounded-lg bg-white border border-[#DCE7F2] flex items-center justify-center hover:bg-[#0B4F8C] hover:text-white transition-colors cursor-pointer"
+                  className="w-10 h-10 rounded-lg bg-white border border-[#DCE7F2] flex items-center justify-center hover:bg-[#0B4F8C] hover:text-white transition-colors cursor-pointer"
                   aria-label="Decrease children"
                 >
                   <Minus className="w-4 h-4" />
@@ -259,7 +268,7 @@ export function BookingSection({ lang, draft, onChangeDraft }: BookingSectionPro
                 <button
                   type="button"
                   onClick={() => onChangeDraft({ children: Math.min(15, draft.children + 1) })}
-                  className="w-8 h-8 rounded-lg bg-white border border-[#DCE7F2] flex items-center justify-center hover:bg-[#0B4F8C] hover:text-white transition-colors cursor-pointer"
+                  className="w-10 h-10 rounded-lg bg-white border border-[#DCE7F2] flex items-center justify-center hover:bg-[#0B4F8C] hover:text-white transition-colors cursor-pointer"
                   aria-label="Increase children"
                 >
                   <Plus className="w-4 h-4" />
@@ -271,28 +280,45 @@ export function BookingSection({ lang, draft, onChangeDraft }: BookingSectionPro
           {/* 4. Pickup Zone & Hotel */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#0B4F8C] mb-2">
+              <label
+                htmlFor="booking-pickup-zone"
+                className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#0B4F8C] mb-2"
+              >
                 <MapPin className="w-3.5 h-3.5 text-[#0D9488]" />
                 {lang === 'th' ? 'โซนรับส่ง' : 'Pickup Area'}
               </label>
               <select
+                id="booking-pickup-zone"
                 value={draft.pickupZoneId}
                 onChange={(e) => onChangeDraft({ pickupZoneId: e.target.value as PickupZoneId })}
                 className="w-full rounded-xl border border-[#DCE7F2] bg-[#F8FBFE] px-3.5 py-2.5 text-sm font-medium focus:border-[#0B4F8C] focus:bg-white focus:outline-none"
               >
-                {PICKUP_ZONES.map((z) => (
-                  <option key={z.id} value={z.id}>
-                    {z.name[lang]} {z.isFree ? (lang === 'th' ? '(รับส่งฟรี)' : '(FREE)') : ''}
-                  </option>
-                ))}
+                {PICKUP_ZONES.map((z) => {
+                  const feeHint = z.isFree
+                    ? lang === 'th'
+                      ? '(รับส่งฟรี)'
+                      : '(FREE)'
+                    : draft.mode === 'private'
+                      ? `(+${formatTHB(z.privateSurchargePerVan)})`
+                      : `(+${formatTHB(z.joinSurchargePerPerson)}/${lang === 'th' ? 'ท่าน' : 'pax'})`;
+                  return (
+                    <option key={z.id} value={z.id}>
+                      {z.name[lang]} {feeHint}
+                    </option>
+                  );
+                })}
               </select>
             </div>
 
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-[#0B4F8C] mb-2">
+              <label
+                htmlFor="booking-hotel"
+                className="block text-xs font-bold uppercase tracking-wider text-[#0B4F8C] mb-2"
+              >
                 {lang === 'th' ? 'ชื่อโรงแรม / วิลล่า / ไฟล์ทบิน' : 'Hotel / Villa Name (or Flight)'}
               </label>
               <input
+                id="booking-hotel"
                 type="text"
                 value={draft.hotelName}
                 onChange={(e) => onChangeDraft({ hotelName: e.target.value })}
@@ -333,10 +359,14 @@ export function BookingSection({ lang, draft, onChangeDraft }: BookingSectionPro
           {/* Guest Name & Special Request */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-[#0B4F8C] mb-2">
+              <label
+                htmlFor="booking-guest-name"
+                className="block text-xs font-bold uppercase tracking-wider text-[#0B4F8C] mb-2"
+              >
                 {lang === 'th' ? 'ชื่อผู้ติดต่อ' : 'Your Name'}
               </label>
               <input
+                id="booking-guest-name"
                 type="text"
                 value={draft.guestName}
                 onChange={(e) => onChangeDraft({ guestName: e.target.value })}
@@ -346,10 +376,14 @@ export function BookingSection({ lang, draft, onChangeDraft }: BookingSectionPro
             </div>
 
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-[#0B4F8C] mb-2">
+              <label
+                htmlFor="booking-special-request"
+                className="block text-xs font-bold uppercase tracking-wider text-[#0B4F8C] mb-2"
+              >
                 {lang === 'th' ? 'ความต้องการเพิ่มเติม (ถ้ามี)' : 'Special Requests (Optional)'}
               </label>
               <input
+                id="booking-special-request"
                 type="text"
                 value={draft.specialRequest}
                 onChange={(e) => onChangeDraft({ specialRequest: e.target.value })}
@@ -377,8 +411,9 @@ export function BookingSection({ lang, draft, onChangeDraft }: BookingSectionPro
                   {formatTHB(price.total)}
                 </div>
               </div>
-              <span className="px-3 py-1 rounded-full bg-[#F59E0B] text-white text-xs font-bold shadow-sm">
-                {price.totalGuests} {lang === 'th' ? 'ท่าน' : 'Guests'}
+              <span className="px-3 py-1 rounded-full bg-[#F59E0B] text-white text-xs font-bold shadow-sm shrink-0">
+                {price.totalGuests}{' '}
+                {lang === 'th' ? 'ท่าน' : price.totalGuests === 1 ? 'Guest' : 'Guests'}
               </span>
             </div>
             <p className="text-sm font-medium text-white/95 mt-2 leading-snug">
@@ -389,19 +424,22 @@ export function BookingSection({ lang, draft, onChangeDraft }: BookingSectionPro
           {/* Breakdown & Buttons */}
           <div className="p-6 space-y-5">
             <div className="space-y-3 text-sm pb-4 border-b border-[#EBF2F8]">
-              <div className="flex justify-between text-[#334155]">
+              <div className="flex justify-between gap-3 text-[#334155]">
                 <span>
                   {draft.mode === 'private' ? 'Private VIP Tour' : 'Join-in Tour'} (
-                  {price.totalGuests} {lang === 'th' ? 'ท่าน' : 'guests'})
+                  {price.totalGuests}{' '}
+                  {lang === 'th' ? 'ท่าน' : price.totalGuests === 1 ? 'guest' : 'guests'})
                 </span>
-                <span className="font-bold text-[#0F172A]">{formatTHB(price.tourSubtotal)}</span>
+                <span className="font-bold text-[#0F172A] shrink-0">
+                  {formatTHB(price.tourSubtotal)}
+                </span>
               </div>
 
-              <div className="flex justify-between text-[#334155]">
+              <div className="flex justify-between gap-3 text-[#334155]">
                 <span>
                   {lang === 'th' ? 'รถรับส่ง:' : 'Transfer:'} {selectedZone.name[lang]}
                 </span>
-                <span className="font-bold text-[#0D9488]">
+                <span className="font-bold text-[#0D9488] shrink-0">
                   {price.transferFee === 0
                     ? lang === 'th'
                       ? 'ฟรี ฿0'
@@ -411,15 +449,19 @@ export function BookingSection({ lang, draft, onChangeDraft }: BookingSectionPro
               </div>
 
               {price.acUpgradeFee > 0 && (
-                <div className="flex justify-between text-[#334155]">
+                <div className="flex justify-between gap-3 text-[#334155]">
                   <span>{lang === 'th' ? 'อัปเกรดแพแอร์หรู' : 'Luxury AC Raft Upgrade'}</span>
-                  <span className="font-bold text-[#0F172A]">+{formatTHB(price.acUpgradeFee)}</span>
+                  <span className="font-bold text-[#0F172A] shrink-0">
+                    +{formatTHB(price.acUpgradeFee)}
+                  </span>
                 </div>
               )}
 
-              <div className="flex justify-between text-xs text-[#64748B] pt-1">
+              <div className="flex justify-between gap-3 text-xs text-[#64748B] pt-1">
                 <span>{lang === 'th' ? 'เวลารับโดยประมาณ' : 'Est. Pickup Time'}</span>
-                <span className="font-semibold text-[#0B4F8C]">{selectedZone.pickupWindow}</span>
+                <span className="font-semibold text-[#0B4F8C] shrink-0">
+                  {selectedZone.pickupWindow}
+                </span>
               </div>
             </div>
 
@@ -434,7 +476,7 @@ export function BookingSection({ lang, draft, onChangeDraft }: BookingSectionPro
               <a
                 href={whatsappHref}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="w-full py-3.5 px-5 rounded-xl bg-[#25D366] hover:bg-[#1EBE5D] text-white font-bold text-sm flex items-center justify-center gap-2 transition-colors shadow-sm"
               >
                 <MessageCircle className="w-5 h-5" />
@@ -449,7 +491,7 @@ export function BookingSection({ lang, draft, onChangeDraft }: BookingSectionPro
                 <a
                   href={SITE_CONFIG.contact.lineUrl}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   onClick={handleCopyForLine}
                   className="py-3 px-3 rounded-xl bg-[#06C755] hover:bg-[#05B34C] text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-colors"
                 >

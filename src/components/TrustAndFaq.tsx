@@ -104,7 +104,7 @@ export function TrustAndFaq({ lang }: TrustAndFaqProps) {
       </section>
 
       {/* Testimonials */}
-      <section id="reviews" className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <section id="reviews" className="scroll-mt-20 py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         <div className="text-center max-w-2xl mx-auto mb-12">
           <span className="inline-block text-xs font-bold uppercase tracking-wider text-[#0D9488] bg-[#E8FAF7] px-3.5 py-1.5 rounded-full">
             {lang === 'th' ? 'เสียงจากนักท่องเที่ยว' : 'Guest Stories'}
@@ -146,7 +146,7 @@ export function TrustAndFaq({ lang }: TrustAndFaqProps) {
       </section>
 
       {/* FAQ */}
-      <section id="faq" className="py-16 sm:py-20 bg-white border-t border-[#E2ECF5]">
+      <section id="faq" className="scroll-mt-20 py-16 sm:py-20 bg-white border-t border-[#E2ECF5]">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10">
             <span className="inline-block text-xs font-bold uppercase tracking-wider text-[#0B4F8C] bg-[#EBF4FC] px-3.5 py-1.5 rounded-full">
@@ -167,6 +167,7 @@ export function TrustAndFaq({ lang }: TrustAndFaqProps) {
                 >
                   <button
                     type="button"
+                    aria-expanded={isOpen}
                     onClick={() => setOpenFaq(isOpen ? null : idx)}
                     className="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-[#0F172A] hover:bg-[#F0F7FF] transition-colors cursor-pointer"
                   >

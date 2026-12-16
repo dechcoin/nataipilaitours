@@ -9,7 +9,7 @@ interface PickupSectionProps {
 
 export function PickupSection({ lang }: PickupSectionProps) {
   return (
-    <section id="pickup" className="py-16 sm:py-20 bg-white border-y border-[#E2ECF5]">
+    <section id="pickup" className="scroll-mt-20 py-16 sm:py-20 bg-white border-y border-[#E2ECF5]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left: Fleet Photo & Local Advantage */}
@@ -91,14 +91,14 @@ export function PickupSection({ lang }: PickupSectionProps) {
                     <span className="font-bold text-[#0B4F8C]">{zone.pickupWindow}</span>
                   </div>
 
-                  <div className="flex items-center justify-between text-[#334155]">
-                    <span>{lang === 'th' ? 'ค่ารถรับส่งเพิ่ม' : 'Transfer Surcharge'}</span>
+                  <div className="flex items-center justify-between gap-2 text-[#334155]">
+                    <span className="shrink-0">{lang === 'th' ? 'ค่ารถรับส่งเพิ่ม' : 'Transfer Surcharge'}</span>
                     {zone.isFree ? (
                       <span className="px-2.5 py-0.5 rounded-full bg-[#0D9488] text-white font-bold">
                         {lang === 'th' ? 'รับส่งฟรี ฿0' : 'FREE ฿0'}
                       </span>
                     ) : (
-                      <span className="font-semibold text-[#0F172A]">
+                      <span className="font-semibold text-[#0F172A] text-right">
                         {lang === 'th'
                           ? `+${formatTHB(zone.joinSurchargePerPerson)}/ท่าน (เหมา +${formatTHB(zone.privateSurchargePerVan)})`
                           : `+${formatTHB(zone.joinSurchargePerPerson)}/pax (Private +${formatTHB(zone.privateSurchargePerVan)})`}

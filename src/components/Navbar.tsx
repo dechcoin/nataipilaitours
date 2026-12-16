@@ -26,10 +26,12 @@ export function Navbar({ lang, onToggleLang }: NavbarProps) {
     { href: '#faq', label: lang === 'th' ? 'คำถามที่พบบ่อย' : 'FAQ' },
   ];
 
+  const isSolid = scrolled || mobileOpen;
+
   return (
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
-        scrolled
+        isSolid
           ? 'bg-white/95 backdrop-blur-md shadow-md border-b border-[#E2ECF5] py-3'
           : 'bg-gradient-to-b from-[#062E22]/60 to-transparent py-5'
       }`}
@@ -38,8 +40,8 @@ export function Navbar({ lang, onToggleLang }: NavbarProps) {
         {/* Brand */}
         <a href="#top" className="flex items-center gap-3 group">
           <div
-            className={`w-10 h-10 rounded-xl flex items-center justify-center transition-colors shadow-sm ${
-              scrolled
+            className={`w-10 h-10 rounded-xl flex items-center justify-center transition-colors shadow-sm shrink-0 ${
+              isSolid
                 ? 'bg-[#0B4F8C] text-white group-hover:bg-[#0D9488]'
                 : 'bg-white/15 border border-white/30 text-white group-hover:bg-[#0D9488] group-hover:border-[#0D9488]'
             }`}
@@ -49,14 +51,14 @@ export function Navbar({ lang, onToggleLang }: NavbarProps) {
           <div className="leading-tight">
             <div
               className={`font-serif text-lg sm:text-xl font-semibold tracking-wide transition-colors ${
-                scrolled ? 'text-[#0F172A]' : 'text-white'
+                isSolid ? 'text-[#0F172A]' : 'text-white'
               }`}
             >
               {SITE_CONFIG.brandShort[lang]}
             </div>
             <div
-              className={`text-[11px] uppercase tracking-[0.18em] font-medium transition-colors ${
-                scrolled ? 'text-[#0D9488]' : 'text-[#99F6E4]'
+              className={`whitespace-nowrap text-[9px] sm:text-[11px] uppercase tracking-[0.12em] sm:tracking-[0.18em] font-medium transition-colors ${
+                isSolid ? 'text-[#0D9488]' : 'text-[#99F6E4]'
               }`}
             >
               Khao Sok • Cheow Lan
@@ -67,7 +69,7 @@ export function Navbar({ lang, onToggleLang }: NavbarProps) {
         {/* Desktop Nav */}
         <nav
           className={`hidden lg:flex items-center gap-7 text-sm font-medium transition-colors ${
-            scrolled ? 'text-[#334155]' : 'text-white/90'
+            isSolid ? 'text-[#334155]' : 'text-white/90'
           }`}
         >
           {navLinks.map((item) => (
@@ -75,7 +77,7 @@ export function Navbar({ lang, onToggleLang }: NavbarProps) {
               key={item.href}
               href={item.href}
               className={
-                scrolled
+                isSolid
                   ? 'hover:text-[#0B4F8C] transition-colors'
                   : 'hover:text-[#FDE68A] transition-colors'
               }
@@ -90,7 +92,7 @@ export function Navbar({ lang, onToggleLang }: NavbarProps) {
           {/* Language Switcher */}
           <div
             className={`flex items-center rounded-full p-0.5 border text-xs font-semibold transition-colors ${
-              scrolled
+              isSolid
                 ? 'bg-[#F1F7FC] border-[#DCE7F2]'
                 : 'bg-white/15 border-white/25 backdrop-blur-sm'
             }`}
@@ -98,10 +100,11 @@ export function Navbar({ lang, onToggleLang }: NavbarProps) {
             <button
               type="button"
               onClick={() => onToggleLang('en')}
-              className={`px-2.5 py-1 rounded-full transition-colors cursor-pointer ${
+              aria-pressed={lang === 'en'}
+              className={`px-2.5 py-1.5 rounded-full transition-colors cursor-pointer ${
                 lang === 'en'
                   ? 'bg-[#0B4F8C] text-white'
-                  : scrolled
+                  : isSolid
                     ? 'text-[#475569] hover:text-[#0B4F8C]'
                     : 'text-white/85 hover:text-white'
               }`}
@@ -111,10 +114,11 @@ export function Navbar({ lang, onToggleLang }: NavbarProps) {
             <button
               type="button"
               onClick={() => onToggleLang('th')}
-              className={`px-2.5 py-1 rounded-full transition-colors cursor-pointer ${
+              aria-pressed={lang === 'th'}
+              className={`px-2.5 py-1.5 rounded-full transition-colors cursor-pointer ${
                 lang === 'th'
                   ? 'bg-[#0B4F8C] text-white'
-                  : scrolled
+                  : isSolid
                     ? 'text-[#475569] hover:text-[#0B4F8C]'
                     : 'text-white/85 hover:text-white'
               }`}
@@ -126,7 +130,7 @@ export function Navbar({ lang, onToggleLang }: NavbarProps) {
           <a
             href="#booking"
             className={`hidden sm:inline-flex items-center px-4 py-2 rounded-full text-sm font-semibold transition-colors shadow-sm ${
-              scrolled
+              isSolid
                 ? 'bg-[#0B4F8C] hover:bg-[#093F70] text-white'
                 : 'bg-[#F59E0B] hover:bg-[#D97706] text-white'
             }`}
@@ -137,8 +141,9 @@ export function Navbar({ lang, onToggleLang }: NavbarProps) {
           <button
             type="button"
             onClick={() => setMobileOpen((v) => !v)}
+            aria-expanded={mobileOpen}
             className={`lg:hidden p-2 rounded-full transition-colors cursor-pointer ${
-              scrolled ? 'text-[#0F172A] hover:bg-[#F1F7FC]' : 'text-white hover:bg-white/15'
+              isSolid ? 'text-[#0F172A] hover:bg-[#F1F7FC]' : 'text-white hover:bg-white/15'
             }`}
             aria-label="Toggle Menu"
           >

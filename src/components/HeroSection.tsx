@@ -104,11 +104,15 @@ export function HeroSection({ lang, onQuickPlan }: HeroSectionProps) {
           className="bg-white/95 backdrop-blur-md rounded-2xl p-4 sm:p-5 shadow-2xl border border-[#DCE7F2] grid grid-cols-1 md:grid-cols-12 gap-3.5 items-end"
         >
           <div className="md:col-span-4">
-            <label className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#0B4F8C] mb-1.5">
+            <label
+              htmlFor="hero-tour"
+              className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#0B4F8C] mb-1.5"
+            >
               <Calendar className="w-3.5 h-3.5 text-[#0D9488]" />
               {lang === 'th' ? 'เลือกแพ็กเกจทัวร์' : 'Select Tour Package'}
             </label>
             <select
+              id="hero-tour"
               value={selectedTour}
               onChange={(e) => setSelectedTour(e.target.value as TourId)}
               className="w-full rounded-xl border border-[#DCE7F2] bg-[#F8FBFE] px-3.5 py-3 text-sm font-medium text-[#0F172A] focus:border-[#0B4F8C] focus:bg-white focus:outline-none"
@@ -122,11 +126,15 @@ export function HeroSection({ lang, onQuickPlan }: HeroSectionProps) {
           </div>
 
           <div className="md:col-span-4">
-            <label className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#0B4F8C] mb-1.5">
+            <label
+              htmlFor="hero-pickup-zone"
+              className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#0B4F8C] mb-1.5"
+            >
               <MapPin className="w-3.5 h-3.5 text-[#0D9488]" />
               {lang === 'th' ? 'จุดรับส่ง (โรงแรม / สนามบิน)' : 'Pickup Area (Phang Nga / Phuket)'}
             </label>
             <select
+              id="hero-pickup-zone"
               value={selectedZone}
               onChange={(e) => setSelectedZone(e.target.value as PickupZoneId)}
               className="w-full rounded-xl border border-[#DCE7F2] bg-[#F8FBFE] px-3.5 py-3 text-sm font-medium text-[#0F172A] focus:border-[#0B4F8C] focus:bg-white focus:outline-none"
@@ -140,11 +148,15 @@ export function HeroSection({ lang, onQuickPlan }: HeroSectionProps) {
           </div>
 
           <div className="md:col-span-2">
-            <label className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#0B4F8C] mb-1.5">
+            <label
+              htmlFor="hero-guests"
+              className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#0B4F8C] mb-1.5"
+            >
               <Users className="w-3.5 h-3.5 text-[#0D9488]" />
               {lang === 'th' ? 'ผู้เดินทาง' : 'Guests'}
             </label>
             <select
+              id="hero-guests"
               value={adults}
               onChange={(e) => setAdults(Number(e.target.value))}
               className="w-full rounded-xl border border-[#DCE7F2] bg-[#F8FBFE] px-3.5 py-3 text-sm font-medium text-[#0F172A] focus:border-[#0B4F8C] focus:bg-white focus:outline-none"

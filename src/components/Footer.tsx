@@ -11,7 +11,7 @@ export function Footer({ lang }: FooterProps) {
 
   return (
     <>
-      <footer className="bg-gradient-to-br from-[#083B6B] via-[#0B4F8C] to-[#0B6A7A] text-white/90 pt-16 pb-10">
+      <footer className="bg-gradient-to-br from-[#083B6B] via-[#0B4F8C] to-[#0B6A7A] text-white/90 pt-16 pb-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/15">
             {/* Company Identity */}
@@ -107,7 +107,7 @@ export function Footer({ lang }: FooterProps) {
 
           <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/65">
             <div>
-              © {year} {SITE_CONFIG.companyName.en}. All rights reserved.
+              © {year} {SITE_CONFIG.companyName.en.replace(/\.$/, '')}. All rights reserved.
             </div>
             <div>
               {lang === 'th'
@@ -122,7 +122,7 @@ export function Footer({ lang }: FooterProps) {
       <a
         href={`https://wa.me/${SITE_CONFIG.contact.whatsappNumber}`}
         target="_blank"
-        rel="noreferrer"
+        rel="noopener noreferrer"
         aria-label="Chat on WhatsApp"
         className="fixed bottom-5 right-5 z-40 flex items-center gap-2 px-4 py-3 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white font-bold text-sm shadow-xl transition-transform hover:scale-105"
       >

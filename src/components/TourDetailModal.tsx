@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { CheckCircle2, Clock, X, XCircle } from 'lucide-react';
 import { Language, TourPackage } from '../types';
 import { formatTHB } from '../utils/pricing';
@@ -10,11 +11,30 @@ interface TourDetailModalProps {
 }
 
 export function TourDetailModal({ tour, lang, onClose, onBookTour }: TourDetailModalProps) {
+  useEffect(() => {
+    if (!tour) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [tour, onClose]);
+
   if (!tour) return null;
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-[#0F172A]/70 backdrop-blur-sm"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="tour-modal-title"
+      className="fixed inset-0 z-[60] flex items-center justify-center p-3 sm:p-6 bg-[#0F172A]/70 backdrop-blur-sm"
       onClick={onClose}
     >
       <div
@@ -22,7 +42,7 @@ export function TourDetailModal({ tour, lang, onClose, onBookTour }: TourDetailM
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Hero Image */}
-        <div className="relative h-56 sm:h-72 w-full">
+        <div className="relative h-64 sm:h-72 w-full">
           <img
             src={tour.image}
             alt={tour.title[lang]}
@@ -32,7 +52,7 @@ export function TourDetailModal({ tour, lang, onClose, onBookTour }: TourDetailM
           <button
             type="button"
             onClick={onClose}
-            className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/20 hover:bg-white/35 backdrop-blur-md text-white flex items-center justify-center transition-colors cursor-pointer"
+            className="absolute top-4 right-4 w-10 h-10 rounded-full bg-[#0F172A]/55 hover:bg-[#0F172A]/75 backdrop-blur-md text-white flex items-center justify-center transition-colors cursor-pointer"
             aria-label="Close"
           >
             <X className="w-5 h-5" />
@@ -42,7 +62,7 @@ export function TourDetailModal({ tour, lang, onClose, onBookTour }: TourDetailM
             <span className="inline-block px-3 py-1 rounded-full bg-[#F59E0B] text-white text-xs font-bold mb-2 shadow-sm">
               {tour.duration[lang]}
             </span>
-            <h3 className="text-2xl sm:text-3xl font-bold leading-tight">
+            <h3 id="tour-modal-title" className="text-2xl sm:text-3xl font-bold leading-tight">
               {tour.title[lang]}
             </h3>
             <p className="text-sm text-white/90 mt-1">{tour.subtitle[lang]}</p>
@@ -100,8 +120,8 @@ export function TourDetailModal({ tour, lang, onClose, onBookTour }: TourDetailM
                   </div>
                   <ul className="space-y-3.5">
                     {day.items.map((step, i) => (
-                      <li key={i} className="flex gap-3.5 text-sm">
-                        <div className="flex items-center gap-1.5 text-[#0D9488] font-semibold shrink-0 w-28">
+                      <li key={i} className="flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3.5 text-sm">
+                        <div className="flex items-center gap-1.5 text-[#0D9488] font-semibold shrink-0 sm:w-32">
                           <Clock className="w-3.5 h-3.5 shrink-0" />
                           <span>{step.time}</span>
                         </div>

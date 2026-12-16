@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Language, PickupZoneId, TourId, TourPackage } from './types';
 import { BookingDraft } from './utils/pricing';
 import { Navbar } from './components/Navbar';
@@ -13,6 +13,10 @@ import { TourDetailModal } from './components/TourDetailModal';
 export function App() {
   const [lang, setLang] = useState<Language>('en');
   const [detailTour, setDetailTour] = useState<TourPackage | null>(null);
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
 
   const [bookingDraft, setBookingDraft] = useState<BookingDraft>({
     tourId: '2d1n',

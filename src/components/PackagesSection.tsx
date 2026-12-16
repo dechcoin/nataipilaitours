@@ -11,7 +11,7 @@ interface PackagesSectionProps {
 
 export function PackagesSection({ lang, onSelectDetail, onBookTour }: PackagesSectionProps) {
   return (
-    <section id="packages" className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <section id="packages" className="scroll-mt-20 py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
       {/* Section Header */}
       <div className="text-center max-w-3xl mx-auto mb-12">
         <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0B4F8C] bg-[#EBF4FC] border border-[#D5E8FA] px-3.5 py-1.5 rounded-full mb-3">
