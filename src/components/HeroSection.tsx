@@ -115,13 +115,13 @@ export function HeroSection({ lang, onQuickPlan }: HeroSectionProps) {
           <div className="lg:col-span-5 lg:flex lg:justify-end">
             <form
               onSubmit={handlePlanSubmit}
-              className="w-full lg:max-w-[380px] bg-white/95 backdrop-blur-md rounded-2xl p-5 shadow-lg lg:shadow-2xl border border-[#DCE7F2] space-y-3.5"
+              className="w-full lg:max-w-[420px] bg-white/95 backdrop-blur-md rounded-2xl p-5 lg:p-6 shadow-lg lg:shadow-2xl border border-[#DCE7F2] space-y-3.5 lg:space-y-4"
             >
-              <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-[#EBF2F8]">
-                <h2 className="text-base font-bold text-[#0F172A]">
+              <div className="flex items-center justify-between gap-2 pb-2.5 lg:pb-3 border-b border-[#EBF2F8]">
+                <h2 className="text-base lg:text-[20px] font-bold text-[#0F172A]">
                   {lang === 'th' ? 'เช็กราคาทัวร์ด่วน' : 'Quick Price Check'}
                 </h2>
-                <span className="px-2.5 py-0.5 rounded-full bg-[#E8FAF7] text-[#0D9488] text-[11px] font-semibold">
+                <span className="px-2.5 py-0.5 rounded-full bg-[#E8FAF7] text-[#0D9488] text-[11px] lg:text-xs font-semibold">
                   {lang === 'th' ? 'คำนวณราคาทันที' : 'Instant estimate'}
                 </span>
               </div>
@@ -129,16 +129,16 @@ export function HeroSection({ lang, onQuickPlan }: HeroSectionProps) {
               <div>
                 <label
                   htmlFor="hero-tour"
-                  className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#0B4F8C] mb-1.5"
+                  className="flex items-center gap-1.5 text-[11px] lg:text-xs font-bold uppercase tracking-wider text-[#0B4F8C] mb-1.5"
                 >
-                  <Calendar className="w-3.5 h-3.5 text-[#0D9488]" />
+                  <Calendar className="w-3.5 h-3.5 lg:w-4 lg:h-4 text-[#0D9488]" />
                   {lang === 'th' ? 'เลือกแพ็กเกจทัวร์' : 'Select Tour Package'}
                 </label>
                 <select
                   id="hero-tour"
                   value={selectedTour}
                   onChange={(e) => setSelectedTour(e.target.value as TourId)}
-                  className="w-full rounded-xl border border-[#DCE7F2] bg-[#F8FBFE] px-3.5 py-2.5 text-sm font-medium text-[#0F172A] focus:border-[#0B4F8C] focus:bg-white focus:outline-none"
+                  className="w-full rounded-xl border border-[#DCE7F2] bg-[#F8FBFE] px-3.5 py-2.5 lg:py-3 text-sm lg:text-[15px] font-medium text-[#0F172A] focus:border-[#0B4F8C] focus:bg-white focus:outline-none"
                 >
                   {TOUR_PACKAGES.map((pkg) => (
                     <option key={pkg.id} value={pkg.id}>
@@ -151,9 +151,9 @@ export function HeroSection({ lang, onQuickPlan }: HeroSectionProps) {
               <div>
                 <label
                   htmlFor="hero-pickup-zone"
-                  className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#0B4F8C] mb-1.5"
+                  className="flex items-center gap-1.5 text-[11px] lg:text-xs font-bold uppercase tracking-wider text-[#0B4F8C] mb-1.5"
                 >
-                  <MapPin className="w-3.5 h-3.5 text-[#0D9488]" />
+                  <MapPin className="w-3.5 h-3.5 lg:w-4 lg:h-4 text-[#0D9488]" />
                   {lang === 'th'
                     ? 'จุดรับส่ง (โรงแรม / สนามบิน)'
                     : 'Pickup Area (Phang Nga / Phuket)'}
@@ -162,7 +162,7 @@ export function HeroSection({ lang, onQuickPlan }: HeroSectionProps) {
                   id="hero-pickup-zone"
                   value={selectedZone}
                   onChange={(e) => setSelectedZone(e.target.value as PickupZoneId)}
-                  className="w-full rounded-xl border border-[#DCE7F2] bg-[#F8FBFE] px-3.5 py-2.5 text-sm font-medium text-[#0F172A] focus:border-[#0B4F8C] focus:bg-white focus:outline-none"
+                  className="w-full rounded-xl border border-[#DCE7F2] bg-[#F8FBFE] px-3.5 py-2.5 lg:py-3 text-sm lg:text-[15px] font-medium text-[#0F172A] focus:border-[#0B4F8C] focus:bg-white focus:outline-none"
                 >
                   {PICKUP_ZONES.map((z) => (
                     <option key={z.id} value={z.id}>
@@ -172,20 +172,20 @@ export function HeroSection({ lang, onQuickPlan }: HeroSectionProps) {
                 </select>
               </div>
 
-              <div className="grid grid-cols-12 gap-2.5 items-end">
+              <div className="grid grid-cols-12 gap-2.5 lg:gap-3 items-end">
                 <div className="col-span-5">
                   <label
                     htmlFor="hero-guests"
-                    className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#0B4F8C] mb-1.5"
+                    className="flex items-center gap-1.5 text-[11px] lg:text-xs font-bold uppercase tracking-wider text-[#0B4F8C] mb-1.5"
                   >
-                    <Users className="w-3.5 h-3.5 text-[#0D9488]" />
+                    <Users className="w-3.5 h-3.5 lg:w-4 lg:h-4 text-[#0D9488]" />
                     {lang === 'th' ? 'ผู้เดินทาง' : 'Guests'}
                   </label>
                   <select
                     id="hero-guests"
                     value={adults}
                     onChange={(e) => setAdults(Number(e.target.value))}
-                    className="w-full rounded-xl border border-[#DCE7F2] bg-[#F8FBFE] px-3 py-2.5 text-sm font-medium text-[#0F172A] focus:border-[#0B4F8C] focus:bg-white focus:outline-none"
+                    className="w-full rounded-xl border border-[#DCE7F2] bg-[#F8FBFE] px-3 py-2.5 lg:py-3 text-sm lg:text-[15px] font-medium text-[#0F172A] focus:border-[#0B4F8C] focus:bg-white focus:outline-none"
                   >
                     {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((num) => (
                       <option key={num} value={num}>
@@ -198,10 +198,10 @@ export function HeroSection({ lang, onQuickPlan }: HeroSectionProps) {
                 <div className="col-span-7">
                   <button
                     type="submit"
-                    className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#0B4F8C] to-[#0D9488] hover:from-[#093F70] hover:to-[#0B7D73] text-white font-semibold text-sm flex items-center justify-center gap-2 transition-all shadow-md cursor-pointer"
+                    className="w-full py-2.5 lg:py-3 px-4 rounded-xl bg-gradient-to-r from-[#0B4F8C] to-[#0D9488] hover:from-[#093F70] hover:to-[#0B7D73] text-white font-semibold text-sm lg:text-[15px] flex items-center justify-center gap-2 transition-all shadow-md cursor-pointer"
                   >
                     <span>{lang === 'th' ? 'คำนวณราคา' : 'Get Price'}</span>
-                    <ArrowRight className="w-4 h-4" />
+                    <ArrowRight className="w-4 h-4 lg:w-[18px] lg:h-[18px]" />
                   </button>
                 </div>
               </div>
