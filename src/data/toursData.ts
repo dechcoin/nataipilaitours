@@ -86,7 +86,7 @@ export const TOUR_PACKAGES: TourPackage[] = [
     },
     duration: {
       th: 'ไป-กลับ 1 วัน (Day Trip)',
-      en: 'Full-Day Trip (1 Day)',
+      en: 'Full-One Day Trip',
     },
     title: {
       th: 'เดย์ทริป เขื่อนเชี่ยวหลาน กุ้ยหลินเมืองไทย',
