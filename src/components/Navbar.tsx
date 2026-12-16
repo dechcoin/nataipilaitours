@@ -33,7 +33,7 @@ export function Navbar({ lang, onToggleLang }: NavbarProps) {
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
         isSolid
           ? 'bg-white/95 backdrop-blur-md shadow-md border-b border-[#E2ECF5] py-3'
-          : 'bg-gradient-to-b from-[#062E22]/60 to-transparent py-5'
+          : 'bg-white/95 backdrop-blur-md shadow-sm border-b border-[#E2ECF5] py-3 lg:bg-transparent lg:bg-gradient-to-b lg:from-[#062E22]/60 lg:to-transparent lg:backdrop-blur-none lg:shadow-none lg:border-b-0 lg:py-5'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
@@ -43,7 +43,7 @@ export function Navbar({ lang, onToggleLang }: NavbarProps) {
             className={`w-10 h-10 rounded-xl flex items-center justify-center transition-colors shadow-sm shrink-0 ${
               isSolid
                 ? 'bg-[#0B4F8C] text-white group-hover:bg-[#0D9488]'
-                : 'bg-white/15 border border-white/30 text-white group-hover:bg-[#0D9488] group-hover:border-[#0D9488]'
+                : 'bg-[#0B4F8C] text-white group-hover:bg-[#0D9488] lg:bg-white/15 lg:border lg:border-white/30 lg:group-hover:border-[#0D9488]'
             }`}
           >
             <Compass className="w-5 h-5" />
@@ -51,14 +51,14 @@ export function Navbar({ lang, onToggleLang }: NavbarProps) {
           <div className="leading-tight">
             <div
               className={`font-serif text-lg sm:text-xl font-semibold tracking-wide transition-colors ${
-                isSolid ? 'text-[#0F172A]' : 'text-white'
+                isSolid ? 'text-[#0F172A]' : 'text-[#0F172A] lg:text-white'
               }`}
             >
               {SITE_CONFIG.brandShort[lang]}
             </div>
             <div
               className={`whitespace-nowrap text-[9px] sm:text-[11px] uppercase tracking-[0.12em] sm:tracking-[0.18em] font-medium transition-colors ${
-                isSolid ? 'text-[#0D9488]' : 'text-[#99F6E4]'
+                isSolid ? 'text-[#0D9488]' : 'text-[#0D9488] lg:text-[#99F6E4]'
               }`}
             >
               Khao Sok • Cheow Lan
@@ -94,7 +94,7 @@ export function Navbar({ lang, onToggleLang }: NavbarProps) {
             className={`flex items-center rounded-full p-0.5 border text-xs font-semibold transition-colors ${
               isSolid
                 ? 'bg-[#F1F7FC] border-[#DCE7F2]'
-                : 'bg-white/15 border-white/25 backdrop-blur-sm'
+                : 'bg-[#F1F7FC] border-[#DCE7F2] lg:bg-white/15 lg:border-white/25 lg:backdrop-blur-sm'
             }`}
           >
             <button
@@ -106,7 +106,7 @@ export function Navbar({ lang, onToggleLang }: NavbarProps) {
                   ? 'bg-[#0B4F8C] text-white'
                   : isSolid
                     ? 'text-[#475569] hover:text-[#0B4F8C]'
-                    : 'text-white/85 hover:text-white'
+                    : 'text-[#475569] hover:text-[#0B4F8C] lg:text-white/85 lg:hover:text-white'
               }`}
             >
               EN
@@ -120,7 +120,7 @@ export function Navbar({ lang, onToggleLang }: NavbarProps) {
                   ? 'bg-[#0B4F8C] text-white'
                   : isSolid
                     ? 'text-[#475569] hover:text-[#0B4F8C]'
-                    : 'text-white/85 hover:text-white'
+                    : 'text-[#475569] hover:text-[#0B4F8C] lg:text-white/85 lg:hover:text-white'
               }`}
             >
               TH
@@ -132,7 +132,7 @@ export function Navbar({ lang, onToggleLang }: NavbarProps) {
             className={`hidden sm:inline-flex items-center px-4 py-2 rounded-full text-sm font-semibold transition-colors shadow-sm ${
               isSolid
                 ? 'bg-[#0B4F8C] hover:bg-[#093F70] text-white'
-                : 'bg-[#F59E0B] hover:bg-[#D97706] text-white'
+                : 'bg-[#0B4F8C] hover:bg-[#093F70] lg:bg-[#F59E0B] lg:hover:bg-[#D97706] text-white'
             }`}
           >
             {lang === 'th' ? 'เช็กราคา & จองทัวร์' : 'Check Price & Book'}
@@ -142,9 +142,7 @@ export function Navbar({ lang, onToggleLang }: NavbarProps) {
             type="button"
             onClick={() => setMobileOpen((v) => !v)}
             aria-expanded={mobileOpen}
-            className={`lg:hidden p-2 rounded-full transition-colors cursor-pointer ${
-              isSolid ? 'text-[#0F172A] hover:bg-[#F1F7FC]' : 'text-white hover:bg-white/15'
-            }`}
+            className="lg:hidden p-2 rounded-full transition-colors cursor-pointer text-[#0F172A] hover:bg-[#F1F7FC]"
             aria-label="Toggle Menu"
           >
             {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
