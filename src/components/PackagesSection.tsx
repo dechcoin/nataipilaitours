@@ -26,7 +26,7 @@ export function PackagesSection({ lang, onSelectDetail, onBookTour }: PackagesSe
         <p className="mt-3 text-[#475569] text-sm sm:text-base leading-relaxed">
           {lang === 'th'
             ? 'ครบทั้งแบบไป-กลับ 1 วัน, 2 วัน 1 คืน นอนแพกลางน้ำ และ 3 วัน 2 คืน ครบทั้งป่าเขาสกและเขื่อนเชี่ยวหลาน เลือกได้ทั้งแบบ Join Tour และ Private VIP'
-            : 'Thoughtfully crafted 1-Day, 2D1N Floating Raft House, and 3D2N Rainforest & Lake packages—available as Join-in or exclusive Private VIP tours.'}
+            : 'Thoughtfully crafted 1-Day, 2-Day 1-Night Floating Raft House, and 3-Day 2-Night Rainforest & Lake packages—available as Join-in or exclusive Private VIP tours.'}
         </p>
       </div>
 

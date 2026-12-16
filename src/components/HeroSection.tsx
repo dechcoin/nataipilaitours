@@ -66,7 +66,7 @@ export function HeroSection({ lang, onQuickPlan }: HeroSectionProps) {
           <p className="text-base sm:text-lg text-white/90 leading-relaxed max-w-2xl mb-8">
             {lang === 'th'
               ? 'เลือกเที่ยวได้ทั้งแบบ เดย์ทริป, 2 วัน 1 คืน นอนแพกลางน้ำ หรือ 3 วัน 2 คืน ครบจบทั้งป่าและเขื่อน พร้อมรถตู้ VIP รับส่งตรงถึงหน้าโรงแรมในหาดนาใต้ โคกกลอย เขาหลัก และภูเก็ต'
-              : 'Curated Day Trips, 2D1N Floating Raft House escapes, and 3D2N Rainforest & Lake expeditions—complete with door-to-door VIP minivan pickup from Natai Beach, Khao Lak, and Phuket.'}
+              : 'Curated Day Trips, 2-Day 1-Night Floating Raft House escapes, and 3-Day 2-Night Rainforest & Lake expeditions—complete with door-to-door VIP minivan pickup from Natai Beach, Khao Lak, and Phuket.'}
           </p>
 
           {/* Trust Pills */}

@@ -217,12 +217,12 @@ export const TOUR_PACKAGES: TourPackage[] = [
       en: 'Best Seller • Recommended',
     },
     duration: {
-      th: '2 วัน 1 คืน (2D1N)',
-      en: '2 Days 1 Night (2D1N)',
+      th: '2 วัน 1 คืน',
+      en: '2 Days 1 Night',
     },
     title: {
       th: '2 วัน 1 คืน นอนแพกลางน้ำ เขื่อนเชี่ยวหลาน',
-      en: 'Floating Raft House Sanctuary (2D1N)',
+      en: 'Floating Raft House Sanctuary',
     },
     subtitle: {
       th: 'ตื่นรับหมอกยามเช้าบนผืนน้ำมรกต • ซาฟารีเรือหางยาวดูสัตว์ป่า • ครบ 4 มื้อ',
@@ -367,12 +367,12 @@ export const TOUR_PACKAGES: TourPackage[] = [
       en: 'Complete Jungle & Lake Experience',
     },
     duration: {
-      th: '3 วัน 2 คืน (3D2N)',
-      en: '3 Days 2 Nights (3D2N)',
+      th: '3 วัน 2 คืน',
+      en: '3 Days 2 Nights',
     },
     title: {
       th: '3 วัน 2 คืน เขาสก + เขื่อนเชี่ยวหลาน เอ็กซ์คลูซีฟ',
-      en: 'Ultimate Khao Sok & Cheow Lan Expedition (3D2N)',
+      en: 'Ultimate Khao Sok & Cheow Lan Expedition',
     },
     subtitle: {
       th: 'นอนรีสอร์ตกลางป่า 1 คืน + แพกลางน้ำ 1 คืน • ล่องแพไม้ไผ่ • ไนท์ซาฟารี • ครบ 6 มื้อ',
@@ -594,7 +594,7 @@ export const TESTIMONIALS: {
   {
     name: 'Sarah & Marcus W.',
     origin: { th: 'จากเยอรมนี • พักที่หาดนาใต้', en: 'Germany • Stayed at Natai Beach' },
-    tour: { th: '2 วัน 1 คืน Private Tour', en: '2D1N Private Raft House' },
+    tour: { th: '2 วัน 1 คืน Private Tour', en: '2 Days 1 Night Private Raft House' },
     quote: {
       th: 'บริการประทับใจมาก รถตู้มารับตรงเวลาที่วิลล่าน่าใต้ คนขับสุภาพและขับนิ่มมาก แพกลางน้ำวิวสวยเหมือนฝัน ตื่นเช้ามาเจอหมอกกับนกเงือกบินผ่าน เป็นไฮไลต์ของทริปไทยเลยค่ะ',
       en: 'Seamless pickup right from our Natai Beach villa! Our driver was punctual and super safe, and waking up to misty emerald water and hornbills on Cheow Lan Lake was the absolute highlight of our Thailand holiday.',
@@ -614,10 +614,10 @@ export const TESTIMONIALS: {
   {
     name: 'Emily & James T.',
     origin: { th: 'จากสหราชอาณาจักร • พักที่ภูเก็ต', en: 'UK • Stayed in Phuket' },
-    tour: { th: '3 วัน 2 คืน เขาสก + เชี่ยวหลาน', en: '3D2N Jungle & Lake Expedition' },
+    tour: { th: '3 วัน 2 คืน เขาสก + เชี่ยวหลาน', en: '3 Days 2 Nights Jungle & Lake Expedition' },
     quote: {
       th: 'คุ้มค่ามากที่เลือกแบบ 3 วัน 2 คืน ได้ทั้งล่องแพไม้ไผ่ชงกาแฟในป่า ไนท์ซาฟารี แล้วค่อยไปนอนแพเขื่อนเชี่ยวหลาน ทีมงานสื่อสารผ่าน WhatsApp รวดเร็ว ชัดเจน ไม่มีบวกเพิ่มจุกจิก',
-      en: 'So glad we did the 3D2N combo! Bamboo rafting with jungle coffee, the night safari, and sleeping on the lake were magical. Super fast WhatsApp communication and transparent local pricing.',
+      en: 'So glad we did the 3-day 2-night combo! Bamboo rafting with jungle coffee, the night safari, and sleeping on the lake were magical. Super fast WhatsApp communication and transparent local pricing.',
     },
     rating: 5,
   },
